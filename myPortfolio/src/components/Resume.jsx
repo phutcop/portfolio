@@ -9,7 +9,7 @@ function Resume() {
       </p>
 
       <a
-        href="https://drive.google.com/file/d/1gRLPKQPx4x3yNLCU3HcbIMQC1Z1ROXcA/view?usp=sharing"
+        href="https://drive.google.com/file/d/1gRLPKQPx4x3yNLCU3HcbIMQC1Z1ROXcA/view?usp=drive_link"
         target="_blank"
         rel="noopener noreferrer"
         className="resume-btn"
