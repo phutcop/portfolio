@@ -26,6 +26,8 @@ function SheetContent({ project }) {
       <div className="sheet-right">
         <span className="sheet-kind">the story</span>
         <p className="sheet-desc">{project.description}</p>
+        {project.results && <p className="sheet-results">{project.results}</p>}
+        {project.image && <img className="sheet-img" src={project.image} alt={project.name} loading="lazy" />}
       </div>
     </div>
   );

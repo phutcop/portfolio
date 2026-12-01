@@ -15,22 +15,23 @@ import spiralSunImg from "../assets/retro/bg-spiral-sun.webp";
 import fishImg from "../assets/retro/bg-fish.webp";
 
 const WALL_PIECES = {
+  home: [],
   about: [
     { src: starImg, cls: "warli-piece warli-tl" },
     { src: stagImg, cls: "warli-piece warli-tr" },
     { src: deerImg, cls: "warli-piece warli-bl" },
     { src: huntersImg, cls: "warli-piece warli-br" },
-    { src: crabImg, cls: "warli-piece warli-mob-l" },
-    { src: starImg, cls: "warli-piece warli-mob-c" },
+    { src: starImg, cls: "warli-piece warli-mob-l" },
+    { src: stagImg, cls: "warli-piece warli-mob-c" },
     { src: deerImg, cls: "warli-piece warli-mob-r" },
   ],
-  work: [
+  works: [
     { src: crabImg, cls: "warli-piece warli-tl" },
     { src: maskImg, cls: "warli-piece warli-tr" },
     { src: hareImg, cls: "warli-piece warli-bl" },
-    { src: huntersImg, cls: "warli-piece warli-br" },
-    { src: starImg, cls: "warli-piece warli-mob-l" },
-    { src: crabImg, cls: "warli-piece warli-mob-r" },
+    { src: crab2Img, cls: "warli-piece warli-br" },
+    { src: crabImg, cls: "warli-piece warli-mob-l" },
+    { src: hareImg, cls: "warli-piece warli-mob-r" },
   ],
   skills: [
     { src: shellImg, cls: "warli-piece warli-tl" },
@@ -45,19 +46,21 @@ const WALL_PIECES = {
     { src: snailImg, cls: "warli-piece warli-tl" },
     { src: spiralSunImg, cls: "warli-piece warli-tr" },
     { src: monkeyImg, cls: "warli-piece warli-bl" },
-    { src: crab2Img, cls: "warli-piece warli-br" },
     { src: snailImg, cls: "warli-piece warli-mob-l" },
     { src: spiralSunImg, cls: "warli-piece warli-mob-c" },
-    { src: crab2Img, cls: "warli-piece warli-mob-r" },
+    { src: monkeyImg, cls: "warli-piece warli-mob-r" },
   ],
 };
 
 export function WarliWall({ variant = "about" }) {
-  const pieces = WALL_PIECES[variant] || WALL_PIECES.work;
+  const pieces = WALL_PIECES[variant] || [];
 
   return (
     <div className={`warli-wall warli-wall-${variant}`} aria-hidden="true">
-      <div className="warli-frame" />
+      <div className="warli-frame">
+        <span className="warli-diamond-band warli-diamond-top" />
+        <span className="warli-diamond-band warli-diamond-bottom" />
+      </div>
       {pieces.map((item, idx) => (
         <img key={idx} src={item.src} alt="" className={item.cls} loading="lazy" />
       ))}

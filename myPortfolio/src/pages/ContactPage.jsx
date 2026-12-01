@@ -3,6 +3,8 @@ import stampImg from "../assets/tiger.webp";
 import CatFlipbook from "../components/CatFlipbook";
 import { WarliWall } from "../components/WarliArt";
 
+const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/yad08102005@gmail.com";
+
 const socials = [
   ["instagram", "https://instagram.com/yashplusraj"],
   ["snapchat", "https://snapchat.com/t/B7tRfph4"],
@@ -56,13 +58,23 @@ function Contact() {
           </div>
           <div className="postcard-write">
             <div className="postcard-stamp-wrap" aria-hidden="true">
+              <svg className="postcard-waves" viewBox="0 0 64 26" fill="none">
+                <path d="M2 6 Q 12 1, 22 6 T 42 6 T 62 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M2 13 Q 12 8, 22 13 T 42 13 T 62 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M2 20 Q 12 15, 22 20 T 42 20 T 62 20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+              <div className="postcard-postmark-ring">
+                <span>india</span>
+                <small>post</small>
+              </div>
               <div className="postcard-stamp-box">
                 <span className="postcard-stamp-country">india</span>
-                <img src={stampImg} alt="" className="postcard-stamp" />
+                <img src={stampImg} alt="" className="postcard-stamp" loading="lazy" />
                 <span className="postcard-pin">₹5</span>
               </div>
             </div>
-            <form action="https://formsubmit.co/ajax/yad08102005@gmail.com" method="POST" onSubmit={handleSubmit} className="postcard-form">
+            <form action={FORMSUBMIT_ENDPOINT} method="POST" onSubmit={handleSubmit} className="postcard-form">
+              <input type="text" name="_honey" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_template" value="table" />
               <input type="hidden" name="_ajax" value="true" />

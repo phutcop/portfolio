@@ -69,7 +69,7 @@ function Skills() {
             <button key={activeSkill} type="button" data-skill={name} className={`deck-card deck-card-front retro-card ${justDrawn ? "is-initial-draw" : ""}`} onClick={next} onKeyDown={handleKeyDown} aria-label={`${name}: ${description}. Draw next card`}>
               <span className="in-index in-index-top" aria-hidden="true"><b>{ranks[activeSkill]}</b><i>♦</i></span>
               <strong className="in-card-title">{name}</strong>
-              <picture className="retro-card-picture"><source media="(max-width: 768px)" srcSet={tigerPortrait} /><img className="retro-card-art" src={tigerLandscape} alt="" /></picture>
+              <picture className="retro-card-picture"><source media="(max-width: 768px)" srcSet={tigerPortrait} /><img className="retro-card-art" src={tigerLandscape} alt="" loading="lazy" /></picture>
               <span className="retro-card-caption">{description}</span>
               <span className="in-index in-index-bottom" aria-hidden="true"><b>{ranks[activeSkill]}</b><i>♦</i></span>
               <span className="in-card-prompt">tap to draw the next card</span>

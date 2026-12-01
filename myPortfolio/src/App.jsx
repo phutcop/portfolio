@@ -10,8 +10,34 @@ import Work from "./components/Work";
 import Skills from "./components/Skills";
 import ContactPage from "./pages/ContactPage";
 
+const VALID_SECTIONS = new Set(["home", "about", "works", "skills", "contact"]);
+
+function sectionFromHash() {
+  if (typeof window === "undefined") return "home";
+  const hash = window.location.hash.replace(/^#/, "").toLowerCase();
+  return VALID_SECTIONS.has(hash) ? hash : "home";
+}
+
 function App() {
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeSection, setActiveSectionState] = useState(sectionFromHash);
+
+  const setActiveSection = (section) => {
+    setActiveSectionState(section);
+    const targetHash = `#${section}`;
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, "", targetHash);
+    }
+  };
+
+  useEffect(() => {
+    const onHash = () => setActiveSectionState(sectionFromHash());
+    window.addEventListener("hashchange", onHash);
+    window.addEventListener("popstate", onHash);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("popstate", onHash);
+    };
+  }, []);
 
   useEffect(() => {
     document.getElementById(activeSection)?.scrollTo({ top: 0 });
@@ -58,7 +84,7 @@ function App() {
       </aside>
 
       <main className="content">
-        <section id="home" className="section home" hidden={activeSection !== "home"}><Home onNext={() => setActiveSection("about")} /></section>
+        <section id="home" className="section home" hidden={activeSection !== "home"}><Home key={activeSection === "home" ? "active" : "inactive"} onNext={() => setActiveSection("about")} /></section>
         <section id="about" className="section about-section" hidden={activeSection !== "about"}><About key={activeSection === "about" ? "active" : "inactive"} /></section>
         <section id="works" className="section work" hidden={activeSection !== "works"}><Work key={activeSection === "works" ? "active" : "inactive"} /></section>
         <section id="skills" className="section skills" hidden={activeSection !== "skills"}><Skills key={activeSection === "skills" ? "active" : "inactive"} /></section>

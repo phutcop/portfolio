@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import tigerImg from "../assets/tiger.webp";
-// Audio from the user's Google Animal Sounds link (Tiger), kept local for reliable playback.
 import roarSound from "../assets/tiger-roar.mp3";
 
 function Shera({ mobile = false }) {
@@ -22,7 +21,13 @@ function Shera({ mobile = false }) {
   }
 
   return (
-    <button type="button" className={`shera ${mobile ? "shera-mobile" : "shera-desktop"} ${roaring ? "is-roaring" : ""}`} onClick={roar} aria-label="Hear Shera roar" title="tap shera for a roar">
+    <button
+      type="button"
+      className={`shera ${mobile ? "shera-mobile" : "shera-desktop"} ${roaring ? "is-roaring" : ""}`}
+      onClick={roar}
+      aria-label="Hear Shera roar"
+      title="tap shera for a roar"
+    >
       <span className="shera-sound" aria-hidden="true">roar!</span>
       <img src={tigerImg} alt="" />
       <audio ref={audioRef} src={roarSound} preload="none" />

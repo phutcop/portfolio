@@ -1,5 +1,5 @@
 import About from "../components/About";
-import tiger from "../assets/tiger.png";
+import tiger from "../assets/tiger.webp";
 
 function AboutPage() {
   return (

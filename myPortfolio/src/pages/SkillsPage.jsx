@@ -1,5 +1,5 @@
 import Skills from "../components/Skills";
-import tiger from "../assets/tiger.png";
+import tiger from "../assets/tiger.webp";
 
 function SkillsPage() {
   return (
