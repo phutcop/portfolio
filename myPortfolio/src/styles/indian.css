@@ -2579,6 +2579,10 @@ h3,
     display: none;
   }
 
+  .warli-wall-contact .warli-frame {
+    display: none;
+  }
+
   .warli-mob-l {
     left: 18px;
     transform: rotate(-4deg);
@@ -2732,8 +2736,12 @@ h3,
     padding: 1.5rem 1.25rem calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 1.25rem) !important;
   }
 
-  .studio-home {
-    margin: auto 0;
+  .content>.home .studio-home {
+    margin: 0 auto;
+  }
+
+  .content>.home .home-inner::before {
+    content: none;
   }
 
   .studio-home-grid {
@@ -2794,6 +2802,22 @@ h3,
 
   .content>.contact {
     padding: 1.25rem .95rem calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 5rem) !important;
+  }
+
+  .content>.contact .postcard-section {
+    border: 1px solid rgba(237, 212, 154, .42);
+    padding: .55rem .35rem 1.25rem;
+  }
+
+  .content>.contact .postcard-section::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    bottom: 4px;
+    height: 10px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Cpolygon points='10,1 18,5 10,9 2,5' fill='none' stroke='%23edd49a' stroke-opacity='.5' stroke-width='1.1'/%3E%3Ccircle cx='10' cy='5' r='1' fill='%23edd49a' fill-opacity='.5'/%3E%3C/svg%3E") repeat-x;
+    pointer-events: none;
   }
 
   .postcard-shell {
@@ -3099,16 +3123,6 @@ h3,
 
   100% {
     transform: translate(0, 0) rotate(4deg);
-  }
-}
-
-@media (max-width: 768px) {
-  .content>.home .home-title {
-    font-size: clamp(2.85rem, 13.5vw, 3.8rem);
-  }
-
-  .studio-home-art .shera-desktop {
-    width: min(76vw, 310px);
   }
 }
 
