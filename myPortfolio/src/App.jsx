@@ -19,24 +19,12 @@ function sectionFromHash() {
 }
 
 function App() {
-  const [activeSection, setActiveSectionState] = useState(sectionFromHash);
-
-  const setActiveSection = (section) => {
-    setActiveSectionState(section);
-    const targetHash = `#${section}`;
-    if (window.location.hash !== targetHash) {
-      window.history.pushState(null, "", targetHash);
-    }
-  };
+  const [activeSection, setActiveSection] = useState(sectionFromHash);
 
   useEffect(() => {
-    const onHash = () => setActiveSectionState(sectionFromHash());
-    window.addEventListener("hashchange", onHash);
-    window.addEventListener("popstate", onHash);
-    return () => {
-      window.removeEventListener("hashchange", onHash);
-      window.removeEventListener("popstate", onHash);
-    };
+    if (window.location.hash) {
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    }
   }, []);
 
   useEffect(() => {
